@@ -1,0 +1,234 @@
+{
+  "seed_version": "seed_v1_20260706",
+  "scenario_code": "yidu_chishui",
+  "entries": [
+    {
+      "location_key": "tucheng",
+      "name_1935": "土城",
+      "name_modern": "习水县土城镇",
+      "x": 412,
+      "y": 700,
+      "location_type": "TOWN",
+      "terrain": {"terrain_type": "road", "cover": 0.3},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "qinggangpo", "distance_km": 3.0, "road_type": "mountain_path"},
+        {"to_location_key": "hunxikou", "distance_km": 2.0, "road_type": "riverbank"},
+        {"to_location_key": "caijiatuo", "distance_km": 14.0, "road_type": "riverbank"},
+        {"to_location_key": "yuanhou", "distance_km": 28.0, "road_type": "mountain_path"}
+      ],
+      "notes": "统帅部所在；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "qinggangpo",
+      "name_1935": "青杠坡",
+      "name_modern": "土城东北约3km",
+      "x": 462,
+      "y": 667,
+      "location_type": "BATTLEFIELD",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.4},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "tucheng", "distance_km": 3.0, "road_type": "mountain_path"},
+        {"to_location_key": "yingpengding", "distance_km": 1.5, "road_type": "ridge"},
+        {"to_location_key": "yongansi", "distance_km": 2.0, "road_type": "mountain_path"},
+        {"to_location_key": "loufengya", "distance_km": 2.5, "road_type": "mountain_path"},
+        {"to_location_key": "xishui_donghuang", "distance_km": 30.0, "road_type": "mountain_path"}
+      ],
+      "notes": "青杠坡主战场；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "yingpengding",
+      "name_1935": "营棚顶",
+      "name_modern": "青杠坡制高点",
+      "x": 475,
+      "y": 675,
+      "location_type": "HIGHGROUND",
+      "terrain": {"terrain_type": "ridge", "cover": 0.5},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "qinggangpo", "distance_km": 1.5, "road_type": "ridge"},
+        {"to_location_key": "loufengya", "distance_km": 2.0, "road_type": "ridge"},
+        {"to_location_key": "yongansi", "distance_km": 2.5, "road_type": "ridge"}
+      ],
+      "notes": "制高点，战斗中双方反复争夺；锚定 claim: yingpengding_highground_contest"
+    },
+    {
+      "location_key": "yongansi",
+      "name_1935": "永安寺",
+      "name_modern": "青杠坡战场要点",
+      "x": 456,
+      "y": 650,
+      "location_type": "STRONGPOINT",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.45},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "qinggangpo", "distance_km": 2.0, "road_type": "mountain_path"},
+        {"to_location_key": "yingpengding", "distance_km": 2.5, "road_type": "ridge"}
+      ],
+      "notes": "青杠坡战场要点，干部团反冲击方向之一（艺术化落点）"
+    },
+    {
+      "location_key": "loufengya",
+      "name_1935": "漏风垭",
+      "name_modern": "青杠坡战场要点",
+      "x": 481,
+      "y": 692,
+      "location_type": "PASS",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.35},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "qinggangpo", "distance_km": 2.5, "road_type": "mountain_path"},
+        {"to_location_key": "yingpengding", "distance_km": 2.0, "road_type": "ridge"},
+        {"to_location_key": "xishui_donghuang", "distance_km": 28.0, "road_type": "mountain_path"}
+      ],
+      "notes": "敌自东皇方向进入战场的隘口"
+    },
+    {
+      "location_key": "hunxikou",
+      "name_1935": "浑溪口",
+      "name_modern": "土城渡口",
+      "x": 395,
+      "y": 690,
+      "location_type": "FERRY",
+      "terrain": {"terrain_type": "river_crossing", "cover": 0.1},
+      "ferry_props": {"initial_boats": 10, "boat_capacity_per_hour": 40, "pontoon_allowed": true},
+      "adjacency": [
+        {"to_location_key": "tucheng", "distance_km": 2.0, "road_type": "riverbank"},
+        {"to_location_key": "caijiatuo", "distance_km": 12.0, "road_type": "riverbank"},
+        {"to_location_key": "gulin_exit", "distance_km": 40.0, "road_type": "mountain_path"}
+      ],
+      "notes": "一渡主渡口之一；渡河即向河西（x 减小方向）脱离"
+    },
+    {
+      "location_key": "caijiatuo",
+      "name_1935": "蔡家沱",
+      "name_modern": "渡口",
+      "x": 375,
+      "y": 583,
+      "location_type": "FERRY",
+      "terrain": {"terrain_type": "river_crossing", "cover": 0.1},
+      "ferry_props": {"initial_boats": 6, "boat_capacity_per_hour": 40, "pontoon_allowed": true},
+      "adjacency": [
+        {"to_location_key": "tucheng", "distance_km": 14.0, "road_type": "riverbank"},
+        {"to_location_key": "hunxikou", "distance_km": 12.0, "road_type": "riverbank"},
+        {"to_location_key": "yuanhou", "distance_km": 16.0, "road_type": "riverbank"},
+        {"to_location_key": "gulin_exit", "distance_km": 42.0, "road_type": "mountain_path"}
+      ],
+      "notes": "一渡渡口之一；锚定 claim: crossing_three_ferries"
+    },
+    {
+      "location_key": "yuanhou",
+      "name_1935": "猿猴场",
+      "name_modern": "今元厚镇，渡口",
+      "x": 312,
+      "y": 467,
+      "location_type": "FERRY",
+      "terrain": {"terrain_type": "river_crossing", "cover": 0.15},
+      "ferry_props": {"initial_boats": 8, "boat_capacity_per_hour": 40, "pontoon_allowed": true},
+      "adjacency": [
+        {"to_location_key": "caijiatuo", "distance_km": 16.0, "road_type": "riverbank"},
+        {"to_location_key": "bingan", "distance_km": 22.0, "road_type": "riverbank"},
+        {"to_location_key": "tucheng", "distance_km": 28.0, "road_type": "mountain_path"},
+        {"to_location_key": "gulin_exit", "distance_km": 50.0, "road_type": "mountain_path"}
+      ],
+      "notes": "一渡渡口之一（红一军团方向）；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "bingan",
+      "name_1935": "丙安",
+      "name_modern": "丙安古镇",
+      "x": 225,
+      "y": 300,
+      "location_type": "TOWN",
+      "terrain": {"terrain_type": "riverbank", "cover": 0.3},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "yuanhou", "distance_km": 22.0, "road_type": "riverbank"},
+        {"to_location_key": "huangpidong", "distance_km": 8.0, "road_type": "mountain_path"},
+        {"to_location_key": "fuxingchang", "distance_km": 10.0, "road_type": "mountain_path"},
+        {"to_location_key": "chishuicheng", "distance_km": 15.0, "road_type": "riverbank"}
+      ],
+      "notes": "北线中继点；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "fuxingchang",
+      "name_1935": "复兴场",
+      "name_modern": "赤水受挫点之一",
+      "x": 187,
+      "y": 250,
+      "location_type": "TOWN",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.3},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "bingan", "distance_km": 10.0, "road_type": "mountain_path"},
+        {"to_location_key": "huangpidong", "distance_km": 11.0, "road_type": "mountain_path"},
+        {"to_location_key": "chishuicheng", "distance_km": 12.0, "road_type": "road"}
+      ],
+      "notes": "北取赤水受挫点（红二师方向）；锚定 claim: fuxingchang_setback_19350126；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "huangpidong",
+      "name_1935": "黄陂洞",
+      "name_modern": "赤水受挫点之一",
+      "x": 275,
+      "y": 333,
+      "location_type": "PASS",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.35},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "bingan", "distance_km": 8.0, "road_type": "mountain_path"},
+        {"to_location_key": "fuxingchang", "distance_km": 11.0, "road_type": "mountain_path"},
+        {"to_location_key": "chishuicheng", "distance_km": 10.0, "road_type": "mountain_path"}
+      ],
+      "notes": "北取赤水受挫点（红一军团方向）；锚定 claim: huangpidong_setback_19350125"
+    },
+    {
+      "location_key": "chishuicheng",
+      "name_1935": "赤水城",
+      "name_modern": "赤水县城方向",
+      "x": 250,
+      "y": 183,
+      "location_type": "CITY",
+      "terrain": {"terrain_type": "road", "cover": 0.4},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "huangpidong", "distance_km": 10.0, "road_type": "mountain_path"},
+        {"to_location_key": "fuxingchang", "distance_km": 12.0, "road_type": "road"},
+        {"to_location_key": "bingan", "distance_km": 15.0, "road_type": "riverbank"}
+      ],
+      "notes": "川军先敌布防之城；锚定 claim: chishuicheng_chuanjun_defense；双名制标注（compliance §10 人工审校点）"
+    },
+    {
+      "location_key": "gulin_exit",
+      "name_1935": "古蔺方向",
+      "name_modern": "西渡后出口（河西）",
+      "x": 62,
+      "y": 750,
+      "location_type": "EXIT",
+      "terrain": {"terrain_type": "mountain_path", "cover": 0.2},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "hunxikou", "distance_km": 40.0, "road_type": "mountain_path"},
+        {"to_location_key": "caijiatuo", "distance_km": 42.0, "road_type": "mountain_path"},
+        {"to_location_key": "yuanhou", "distance_km": 50.0, "road_type": "mountain_path"}
+      ],
+      "notes": "西渡脱离出口（河西）；到达即计入 crossed 序列"
+    },
+    {
+      "location_key": "xishui_donghuang",
+      "name_1935": "习水/东皇",
+      "name_modern": "敌东侧方向",
+      "x": 850,
+      "y": 617,
+      "location_type": "TOWN",
+      "terrain": {"terrain_type": "road", "cover": 0.3},
+      "ferry_props": null,
+      "adjacency": [
+        {"to_location_key": "qinggangpo", "distance_km": 30.0, "road_type": "mountain_path"},
+        {"to_location_key": "loufengya", "distance_km": 28.0, "road_type": "mountain_path"}
+      ],
+      "notes": "尾追川军来向（郭勋祺部、潘佐部集结方向）"
+    }
+  ]
+}

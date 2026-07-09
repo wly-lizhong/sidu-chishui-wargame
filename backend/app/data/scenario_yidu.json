@@ -1,0 +1,457 @@
+{
+  "seed_version": "seed_v1_20260706",
+  "scenario": {
+    "code": "yidu_chishui",
+    "version": "1.0.0",
+    "title": "一渡赤水·统帅席",
+    "subtitle": "《四渡赤水：统帅席》第一章（免费章节）",
+    "start_date": "1935-01-24",
+    "end_date": "1935-01-29",
+    "total_turns": 8,
+    "briefing_md": "# 一渡赤水·统帅席\n\n1935 年 1 月，遵义会议之后，中央红军挥师北上，进抵赤水河畔重镇土城，意图北取赤水、相机北渡长江与红四方面军会合。此刻，川军刘湘部已沿长江、赤水河一线先敌布防，郭勋祺部正从习水、东皇方向尾追而来，薛岳的中央军在南面步步压近。\n\n你坐在统帅席上。你能看到的，只有沙盘、电报与情报推测——不是真实的敌军全图。机要科的拍发容量有限，每一道命令都要经过将领们的回电、建议乃至争论。接下来六天，占土城、北进受挫、青杠坡设伏、土城血战、危机干预、止损西渡——每一步都由你决断。\n\n> 本剧本为历史战役艺术化推演：沙盘为历史战役艺术化沙盘，非测绘导航地图；界面内电文、简报、台词均为剧情化表达，非史实原文；兵力与伤亡数值为艺术化游戏基线，锚定史实区间，按『约数+区间+口径存差异』呈现。",
+    "config": {
+      "config_version": 1,
+      "movement": {
+        "base_speed_kmh": {"HQ": 3.5, "CORPS": 4.0, "DIVISION": 4.5, "REGIMENT": 5.0, "GROUP": 4.0, "GARRISON": 3.0, "REMNANT": 3.0},
+        "terrain_cost": {"road": 1.0, "mountain_path": 1.5, "ridge": 1.9, "riverbank": 1.3, "river_crossing": 2.5},
+        "weather_cost": {"CLEAR": 1.0, "LIGHT_RAIN": 1.15, "RAIN": 1.35, "FOG": 1.2},
+        "fatigue_cost_bands": [[0, 1.0], [50, 1.15], [75, 1.35], [90, 1.6]],
+        "command_delay": {"LOW": 1.1, "NORMAL": 1.0, "HIGH": 0.95, "URGENT": 0.9},
+        "night_march_factor": 1.25,
+        "forced_march": {"speed_factor": 1.3, "fatigue_per_hour": 4},
+        "wounded_drag_factor_per_1000": 0.06
+      },
+      "combat": {
+        "tick_minutes": 30,
+        "base_casualty_rate_per_tick": 0.008,
+        "ammo_factor_bands": [[0, 0.5], [30, 0.8], [60, 1.0]],
+        "morale_factor_bands": [[0, 0.6], [25, 0.8], [50, 1.0], [80, 1.1]],
+        "fatigue_factor_bands": [[0, 1.0], [50, 0.9], [75, 0.75], [90, 0.6]],
+        "posture_factor": {"ATTACK": 1.0, "DEFEND": 1.35, "FEINT": 0.6, "WITHDRAW": 0.7, "RESERVE": 0.0, "MARCH": 0.5, "RECON": 0.4, "PREPARE_CROSSING": 0.5, "REST": 0.3},
+        "terrain_factor": {"HIGHGROUND": 1.3, "STRONGPOINT": 1.2, "CITY": 1.2, "PASS": 1.15, "TOWN": 1.1, "FERRY": 1.05, "BATTLEFIELD": 1.0, "EXIT": 1.0},
+        "terrain_lethality": {"STRONGPOINT": 1.25, "HIGHGROUND": 1.2, "PASS": 1.15, "CITY": 1.1, "FERRY": 1.1, "BATTLEFIELD": 1.0, "TOWN": 0.9, "EXIT": 0.9},
+        "exposure": {"ATTACK": 1.2, "DEFEND": 0.8, "WITHDRAW": 1.1, "FEINT": 0.9},
+        "commander_factor_range": [0.9, 1.15],
+        "wounded_ratio_of_casualties": 0.7
+      },
+      "signal_capacity": {
+        "per_turn_base": 10,
+        "cost_corps_order": 2,
+        "cost_division_order": 3,
+        "cost_regiment_order": 4,
+        "urgent_surcharge": 2,
+        "vague_surcharge_range": [1, 3],
+        "council_cost": 3,
+        "verification_cost": {"SCOUT": 2, "RADIO_INTERCEPT": 1, "PRISONER": 2},
+        "overload_delay_chance_per_point": 0.08,
+        "overload_garble_chance_per_point": 0.03,
+        "overload_loss_chance_per_point": 0.01,
+        "interventions_free": true
+      },
+      "hq_threat": {
+        "warning_threshold": 80,
+        "breach_threshold": 100,
+        "weights": {"enemy_position_progress": 0.40, "red_line_break": 0.25, "morale_drop": 0.20, "reserve_depleted": 0.15}
+      },
+      "battle_theater": {
+        "front_nodes": ["qinggangpo", "yingpengding", "yongansi", "loufengya", "red5_line", "hq_position", "ferry_road"],
+        "min_interventions_supported": 5
+      },
+      "intel": {
+        "mistranslation": {
+          "trigger_source": "RADIO_INTERCEPT",
+          "trigger_event": "tucheng_enemy_strength",
+          "probability": 0.35,
+          "scale_low": 0.55,
+          "scale_high": 0.65,
+          "confidence_inflation": 15
+        },
+        "generic_noise": {"troop_error_pct": 0.15, "confidence_decay_per_turn": 5},
+        "verification": {"success_rate": {"SCOUT": 0.6, "PRISONER": 0.7, "RADIO_INTERCEPT": 0.5}, "turns_delay": 1}
+      },
+      "crossing": {
+        "sites": {
+          "hunxikou": {"initial_boats": 10, "boat_capacity_per_hour": 40, "pontoon_allowed": true},
+          "caijiatuo": {"initial_boats": 6, "boat_capacity_per_hour": 40, "pontoon_allowed": true},
+          "yuanhou": {"initial_boats": 8, "boat_capacity_per_hour": 40, "pontoon_allowed": true}
+        },
+        "pontoon_build_hours": 6,
+        "pontoon_capacity_per_hour": 2000,
+        "wounded_slowdown_factor": 1.3,
+        "night_crossing_factor": 0.8
+      },
+      "pressure_clock": {"xue_yue_per_turn": 8, "extra_per_turn_after": {"turn": 6, "amount": 6}, "jiang_escalation_turns": [3, 6]},
+      "weather_schedule": {"1": "CLEAR", "2": "LIGHT_RAIN", "3": "FOG", "4": "LIGHT_RAIN", "5": "FOG", "6": "CLEAR", "7": "RAIN", "8": "FOG"},
+      "failure": {
+        "troop_ratio_floor": 0.60,
+        "morale_floor": 25,
+        "morale_floor_turns": 2,
+        "morale_floor_units": ["red_1_corps", "red_3_corps", "red_5_corps"],
+        "escape_deadline_turn": 8,
+        "ferry_blocked_defeat": true
+      },
+      "endings": {
+        "historical_casualty_benchmark": {"low": 3000, "high": 4000, "presentation": "约数+区间+口径存差异"},
+        "excellent_casualty_max": 3000,
+        "pyrrhic_casualty_min": 5000,
+        "pyrrhic_morale_avg_max": 40,
+        "masterstroke_requires": {"crossed": true, "non_historical_route": true, "zone_max": "YELLOW", "score_min": 70}
+      },
+      "scoring": {
+        "weights": {"survival": 0.30, "casualty": 0.20, "timing": 0.15, "intel_handling": 0.15, "command_quality": 0.10, "historical_insight": 0.10},
+        "anchors": ["identified_north_infeasible", "underestimated_guo", "timely_stop_loss", "cadre_regiment_usage", "completed_crossing", "avoided_attrition"]
+      },
+      "supply": {"food_consumption_per_turn": 8, "ammo_resupply_in_town": 5},
+      "llm": {
+        "per_turn_budget_yuan": null,
+        "cache_ttl_seconds": 86400,
+        "pricing": {"deepseek-chat": {"in_per_1k": 0.001, "out_per_1k": 0.002}, "qwen-plus": {"in_per_1k": 0.0008, "out_per_1k": 0.002}, "qwen-turbo": {"in_per_1k": 0.0003, "out_per_1k": 0.0006}}
+      }
+    }
+  },
+  "nodes": [
+    {
+      "turn": 1,
+      "node_key": "occupy_tucheng",
+      "title": "占土城",
+      "battle_date_label": "1935-01-24",
+      "briefing_md": "我军先头已进占土城。遵义会议既定方针：北取赤水，相机北渡长江，与红四方面军会合。土城扼赤水河东岸要冲，浑溪口渡口在侧，是北进的枢纽，也是万一转向时的退路。川军动向不明，习水、东皇方向似有尾追之敌。统帅席此刻要定的是：北进怎么走，侦察向哪里派。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "understand_strategy", "text": "明确北渡长江总意图与土城的枢纽地位", "weight": 0.5},
+        {"key": "deploy_recon", "text": "对尾追之敌与北线布防部署侦察", "weight": 0.5}
+      ],
+      "interventions": [],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "LOCAL_REPORT", "subject_unit_key": "chishui_garrison", "location_key": "chishuicheng",
+           "headline": "地方报告：川军在赤水城方向增防设卡，番号不明",
+           "estimate": {"scale_text": "守备兵力不详，似在加强", "direction": "赤水城方向"}, "confidence": 55,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "north_setback"},
+      "claim_refs": ["tucheng_occupation_19350124", "zunyi_meeting_reorientation_193501", "north_cross_yangtze_plan_193501"]
+    },
+    {
+      "turn": 2,
+      "node_key": "north_setback",
+      "title": "北取赤水受挫",
+      "battle_date_label": "1935-01-25",
+      "briefing_md": "北进各部先后接敌：黄陂洞方向红一军团攻击受阻，复兴场方向红二师进展不利——川军先我一步在赤水城外围布防，工事完备，援兵源源开到。原定『北取赤水』的前提开始出现裂缝。统帅席要判断：是继续从原路挤过去，还是先弄清敌情再定？（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "reassess_north", "text": "依据受挫电报重估北取赤水的可行性", "weight": 0.6},
+        {"key": "protect_initiative", "text": "避免主力在受挫方向连续消耗", "weight": 0.4}
+      ],
+      "interventions": [],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 2, "old": "CLEAR", "new": "LIGHT_RAIN", "effects_note": "阴雨路滑，山路行军成本上升"}},
+        {"at_phase": "MID_TURN", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "FRONTLINE_CONTACT", "subject_unit_key": "chishui_garrison", "location_key": "huangpidong",
+           "headline": "红一军团报：黄陂洞方向受阻，川军先敌布防，工事完备",
+           "estimate": {"scale_text": "守敌约旅级规模，凭工事顽抗", "direction": "黄陂洞隘口"}, "confidence": 78,
+           "fiction_note": "剧情化电文，非史实原文"}},
+        {"at_phase": "MID_TURN", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "FRONTLINE_CONTACT", "subject_unit_key": "chishui_garrison", "location_key": "fuxingchang",
+           "headline": "红二师报：复兴场攻击受挫，敌援源源开到",
+           "estimate": {"scale_text": "当面之敌不断增强", "direction": "复兴场一线"}, "confidence": 76,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "assess_pursuers"},
+      "claim_refs": ["huangpidong_setback_19350125", "fuxingchang_setback_19350126", "chishuicheng_chuanjun_defense"]
+    },
+    {
+      "turn": 3,
+      "node_key": "assess_pursuers",
+      "title": "判断川军追兵",
+      "battle_date_label": "1935-01-26",
+      "briefing_md": "军委二局截获川军电台：尾追之敌『约四个团』，正向土城方向推进。侦察连与俘虏口供陆续送到，数字却对不齐——有俘虏供称追敌恐不止四团，或有旅级建制。电台、侦察、口供，三条线该信哪一条？投入复核要消耗机要科容量和时间，不核，就要按现有数字定下一步棋。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "judge_pursuers", "text": "研判尾追川军的规模、番号与到达时间", "weight": 0.6},
+        {"key": "verify_intel", "text": "决定是否投入侦察、电台复核、俘虏审讯等复核手段", "weight": 0.4}
+      ],
+      "interventions": [],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 3, "old": "LIGHT_RAIN", "new": "FOG", "effects_note": "晨雾迷障，侦察难度增大"}},
+        {"at_phase": "TURN_START", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "RADIO_INTERCEPT", "subject_unit_key": "guo_xunqi_group", "location_key": "xishui_donghuang",
+           "headline": "军委二局截获：川军追兵约四个团，向土城方向推进",
+           "estimate": {"scale_text": "约4个团", "troop_low": 5000, "troop_high": 6500, "direction": "西向土城", "eta_hours": 20},
+           "confidence": 82,
+           "intel_event_key": "tucheng_enemy_strength",
+           "mistranslation_note": "本条为『旅/团误译』机制载体（config.intel.mistranslation 按 intel_event_key 匹配）：payload 只含玩家显示值，敌军真值由 engine 侧 units 表持有，结构性不出网（data-model §6）；史实基线按本显示值重放，INTEL_MISTRANSLATED(SERVER) 由规则引擎补发",
+           "fiction_note": "剧情化电文，非史实原文"}},
+        {"at_phase": "MID_TURN", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "PRISONER", "subject_unit_key": "guo_xunqi_group", "location_key": "xishui_donghuang",
+           "headline": "俘虏口供：追敌恐不止四团，或有旅级建制，与电台所报不符",
+           "estimate": {"scale_text": "番号存疑，或为旅级建制", "direction": "东皇方向"}, "confidence": 45,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "ambush_qinggangpo"},
+      "claim_refs": ["tucheng_enemy_strength", "guo_xunqi_pursuit_command"]
+    },
+    {
+      "turn": 4,
+      "node_key": "ambush_qinggangpo",
+      "title": "青杠坡设伏",
+      "battle_date_label": "1935-01-27",
+      "briefing_md": "军委二局报：尾追川军先头已过东皇殿，正循山路西进。青杠坡山谷夹峙、两侧高地俯瞰通路，是回师设伏的可选战场。若打：红三军团主攻正面，红五军团压南翼，干部团作总预备队，红一军团位置偏北、回援需要时间。若不打：追敌将直逼土城渡口。伏击看似有利，但兵力误判的风险就埋在昨天那份『约四个团』的电报里。（此为剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "deploy_ambush", "text": "决定是否在青杠坡设伏并部署红三、红五军团", "weight": 0.6},
+        {"key": "reserve_plan", "text": "明确干部团与红一军团回援安排", "weight": 0.4}
+      ],
+      "interventions": [],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 4, "old": "FOG", "new": "LIGHT_RAIN", "effects_note": "细雨不停，山路泥泞"}},
+        {"at_phase": "TURN_START", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "SCOUT", "subject_unit_key": "guo_xunqi_group", "location_key": "loufengya",
+           "headline": "侦察连报：敌先头部队已进至漏风垭以东山地",
+           "estimate": {"scale_text": "先头约一至两个团", "direction": "西向青杠坡"}, "confidence": 65,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "tucheng_bloody_morning"},
+      "claim_refs": ["qinggangpo_battle_19350128"]
+    },
+    {
+      "turn": 5,
+      "node_key": "tucheng_bloody_morning",
+      "title": "土城血战上午",
+      "battle_date_label": "1935-01-28 上午",
+      "briefing_md": "拂晓，青杠坡战斗打响。红三军团正面攻击进展艰难，川军非但不溃，反而抢占营棚顶制高点组织反扑——敌兵力火力远超战前所估。红五军团南翼阵地承压后移，军委指挥所方向开始暴露在敌冲击线之下。战术剧场已经展开：每一次干预都有代价，统帅席的每一分钟都在流血。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "hold_line", "text": "顶住川军夺占制高点后的反扑，稳住正面与南翼", "weight": 0.5},
+        {"key": "protect_hq", "text": "保障军委指挥所安全，控制 hq_threat", "weight": 0.5}
+      ],
+      "interventions": ["CONTINUE_ASSAULT", "PARTIAL_WITHDRAW"],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 5, "old": "LIGHT_RAIN", "new": "FOG", "effects_note": "浓雾中接敌，敌我识别困难"}},
+        {"at_phase": "MID_TURN", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "FRONTLINE_CONTACT", "subject_unit_key": "guo_xunqi_group", "location_key": "qinggangpo",
+           "headline": "前线急报：敌兵力火力远超战前所估，恐有六个团以上、人数逾万",
+           "estimate": {"scale_text": "六个团以上、逾万人", "troop_low": 9000, "troop_high": 12000, "direction": "青杠坡全线"}, "confidence": 88,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "crisis_intervention"},
+      "claim_refs": ["qinggangpo_battle_19350128", "yingpengding_highground_contest", "chuanjun_reinforcement_continuous"]
+    },
+    {
+      "turn": 6,
+      "node_key": "crisis_intervention",
+      "title": "危机干预",
+      "battle_date_label": "1935-01-28 午后",
+      "briefing_md": "战至午后，青杠坡成了拉锯的血磨。可用的牌摆在桌上：投入干部团——最后的预备队，用掉就没有兜底；请总司令亲临前线——军心可稳，统帅冒险；调红二师星夜回援——远水解近渴，路上要一整夜；继续强攻或局部撤出——各有代价。最后预备队不是免费按钮，统帅席此刻的每一个选择都会写进复盘。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "use_reserve_wisely", "text": "决断最后预备队与回援兵力的使用", "weight": 0.6},
+        {"key": "stabilize_front", "text": "稳住南翼阵地与指挥所前沿", "weight": 0.4}
+      ],
+      "interventions": ["COMMIT_CADRE_REGIMENT", "ZHU_DE_FRONTLINE", "RECALL_RED_2_DIVISION", "CONTINUE_ASSAULT", "PARTIAL_WITHDRAW", "PREPARE_WEST_CROSSING"],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 6, "old": "FOG", "new": "CLEAR", "effects_note": "云开雾散，战场态势尽收眼底，敌亦然"}},
+        {"at_phase": "MID_TURN", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "FRONTLINE_CONTACT", "subject_unit_key": "guo_xunqi_group", "location_key": "qinggangpo",
+           "headline": "青杠坡以东又见敌新番号，郭部后续部队仍在开进",
+           "estimate": {"scale_text": "敌援未断，总兵力仍在增加", "direction": "东皇方向源源西来"}, "confidence": 75,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "orders_resolved", "next_node_key": "westward_decision"},
+      "claim_refs": ["cadre_regiment_counterattack_19350128", "zhu_de_frontline_tucheng", "red_2_division_recall_19350128"]
+    },
+    {
+      "turn": 7,
+      "node_key": "westward_decision",
+      "title": "是否止损西渡",
+      "battle_date_label": "1935-01-28 夜",
+      "briefing_md": "入夜，枪声渐稀，战局陷入消耗。继续强攻，可能扩大伤亡而战果不明；原定北渡长江的通路已被川军重兵封堵。摆在军委会议桌上的是四个方案：继续北渡计划、继续强攻、撤出战斗、准备西渡赤水。本作最大的决策点到了——要赤水城，还是要渡江的主动权？渡口勘察已在进行，门板船只可征。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "strategic_choice", "text": "召开军委会议，在继续强攻与止损西渡之间作出决断", "weight": 0.7},
+        {"key": "prepare_disengage", "text": "为脱离接触预作渡口、后卫与佯动安排", "weight": 0.3}
+      ],
+      "interventions": ["PARTIAL_WITHDRAW", "PREPARE_WEST_CROSSING"],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 7, "old": "CLEAR", "new": "RAIN", "effects_note": "夜雨掩护撤收，渡口作业不利"}},
+        {"at_phase": "TURN_START", "event_type": "INTEL_RECEIVED",
+         "payload": {"source": "SCOUT", "location_key": "hunxikou",
+           "headline": "渡口勘察：浑溪口、蔡家沱可征门板船只，具备连夜架桥条件",
+           "estimate": {"scale_text": "两处渡口可架浮桥", "direction": "河西"}, "confidence": 80,
+           "fiction_note": "剧情化电文，非史实原文"}}
+      ],
+      "transition_rules": {"advance_when": "council_resolved_or_orders_resolved", "council_topic_hint": "CROSS_WEST", "next_node_key": "cross_chishui"},
+      "claim_refs": ["tucheng_meeting_westward_19350128"]
+    },
+    {
+      "turn": 8,
+      "node_key": "cross_chishui",
+      "title": "架桥渡河·一渡赤水",
+      "battle_date_label": "1935-01-29",
+      "briefing_md": "军委决议西渡。浑溪口、蔡家沱两处门板浮桥连夜架设，猿猴场方向渡口同时开渡。拂晓晨雾罩住河面，是脱离的天赐窗口。追兵未远，渡河次序就是命：先过什么、后过什么、谁在岸上顶着、伤员怎么走，一条一条落实。金蝉脱壳，成败在此一举。（剧情化简报，非史实原文。历史战役艺术化沙盘，非测绘导航地图）",
+      "objectives": [
+        {"key": "main_crossing", "text": "组织主力自浑溪口、蔡家沱、猿猴场西渡", "weight": 0.5},
+        {"key": "rear_guard", "text": "指定后卫压住追敌，保障渡河序列", "weight": 0.3},
+        {"key": "wounded_care", "text": "妥善安置伤员随队渡河", "weight": 0.2}
+      ],
+      "interventions": ["PREPARE_WEST_CROSSING", "PARTIAL_WITHDRAW"],
+      "scripted_events": [
+        {"at_phase": "TURN_START", "event_type": "WEATHER_CHANGED",
+         "payload": {"turn": 8, "old": "RAIN", "new": "FOG", "effects_note": "晨雾掩护渡河，敌侦察准确度下降"}}
+      ],
+      "transition_rules": {"finish_when": "red_main_crossed_ratio>=0.9 or defeat_condition", "ending_evaluation": true},
+      "claim_refs": ["yidu_crossing_19350129", "crossing_three_ferries", "tucheng_casualties_range"]
+    }
+  ],
+  "historical_script": {
+    "script_version": "hist_v1_20260706",
+    "note": "史实主线结构化命令集：M1-5 run_baseline（R3 史实基线）数据源，规则引擎无 LLM 逐回合重放即复现史实主线（占土城→北进受挫→侦察→设伏→血战→干部团投入+红二师回援→决定西渡→三渡口渡河）。命令为剧情化结构化表达，非史实电文原文；行动结果由规则引擎结算，锚定 claim_refs 的史实区间。orders[].at_phase 缺省 TURN_START。",
+    "turns": [
+      {
+        "turn": 1,
+        "node_key": "occupy_tucheng",
+        "summary": "占领土城，部署北进与对追兵的侦察。",
+        "claim_refs": ["tucheng_occupation_19350124", "north_cross_yangtze_plan_193501"],
+        "orders": [
+          {"order_key": "h1_1", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "NORMAL", "constraints": ["统帅部驻土城", "机要科开设"]},
+          {"order_key": "h1_2", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "MARCH", "location": "huangpidong", "priority": "HIGH", "constraints": ["先头向赤水城方向推进"]},
+          {"order_key": "h1_3", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "MARCH", "location": "fuxingchang", "priority": "HIGH", "constraints": ["沿复兴场方向北进"]},
+          {"order_key": "h1_4", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "REST", "location": "qinggangpo", "priority": "NORMAL", "constraints": ["集结休整，恢复体力"]},
+          {"order_key": "h1_5", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": ["东南警戒"]},
+          {"order_key": "h1_6", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "RECON", "location": "xishui_donghuang", "priority": "NORMAL", "constraints": ["向东皇方向侦察尾追之敌"]},
+          {"order_key": "h1_7", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "RESERVE", "location": "tucheng", "priority": "NORMAL", "constraints": ["总预备队，不轻动"]}
+        ],
+        "interventions": [],
+        "council": null
+      },
+      {
+        "turn": 2,
+        "node_key": "north_setback",
+        "summary": "北取赤水：黄陂洞、复兴场两路攻击受挫。",
+        "claim_refs": ["huangpidong_setback_19350125", "fuxingchang_setback_19350126"],
+        "orders": [
+          {"order_key": "h2_1", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "ATTACK", "location": "huangpidong", "priority": "HIGH", "constraints": ["攻击前进，受阻即报"]},
+          {"order_key": "h2_2", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "ATTACK", "location": "fuxingchang", "priority": "HIGH", "constraints": ["夺取复兴场，打开北进通路"]},
+          {"order_key": "h2_3", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "RECON", "location": "xishui_donghuang", "priority": "HIGH", "constraints": ["持续掌握追敌动向"]},
+          {"order_key": "h2_4", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": ["保持机动待命"]},
+          {"order_key": "h2_5", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": ["东南警戒不变"]},
+          {"order_key": "h2_6", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "NORMAL", "constraints": []},
+          {"order_key": "h2_7", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "RESERVE", "location": "tucheng", "priority": "NORMAL", "constraints": []}
+        ],
+        "interventions": [],
+        "council": null
+      },
+      {
+        "turn": 3,
+        "node_key": "assess_pursuers",
+        "summary": "研判追兵：电台报『约四个团』，口供存疑；史实线未完成多源复核。",
+        "claim_refs": ["tucheng_enemy_strength", "guo_xunqi_pursuit_command"],
+        "orders": [
+          {"order_key": "h3_1", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "RECON", "location": "xishui_donghuang", "priority": "URGENT", "constraints": ["核实追敌番号与兵力"]},
+          {"order_key": "h3_2", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "WITHDRAW", "location": "bingan", "priority": "NORMAL", "constraints": ["受阻后收拢丙安待机"]},
+          {"order_key": "h3_3", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "DEFEND", "location": "huangpidong", "priority": "NORMAL", "constraints": ["北线前出警戒"]},
+          {"order_key": "h3_4", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": []},
+          {"order_key": "h3_5", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": []},
+          {"order_key": "h3_6", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "NORMAL", "constraints": []},
+          {"order_key": "h3_7", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "RESERVE", "location": "tucheng", "priority": "NORMAL", "constraints": []}
+        ],
+        "interventions": [],
+        "council": null
+      },
+      {
+        "turn": 4,
+        "node_key": "ambush_qinggangpo",
+        "summary": "决心青杠坡设伏：红三主攻、红五压翼、干部团总预备。",
+        "claim_refs": ["qinggangpo_battle_19350128"],
+        "orders": [
+          {"order_key": "h4_1", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "HIGH", "constraints": ["占领两侧高地设伏", "隐蔽企图，待敌入谷"]},
+          {"order_key": "h4_2", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "HIGH", "constraints": ["南翼阵地，掩护土城方向"]},
+          {"order_key": "h4_3", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "RESERVE", "location": "tucheng", "priority": "HIGH", "constraints": ["总预备队靠前配置"]},
+          {"order_key": "h4_4", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "DEFEND", "location": "tucheng", "priority": "NORMAL", "constraints": ["保障侧翼与土城"]},
+          {"order_key": "h4_5", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": ["指挥所前推准备"]},
+          {"order_key": "h4_6", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "DEFEND", "location": "bingan", "priority": "NORMAL", "constraints": ["北线掩护，保持回援机动"]},
+          {"order_key": "h4_7", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "DEFEND", "location": "huangpidong", "priority": "NORMAL", "constraints": ["待命"]}
+        ],
+        "interventions": [],
+        "council": null
+      },
+      {
+        "turn": 5,
+        "node_key": "tucheng_bloody_morning",
+        "summary": "拂晓开打：红三正面强攻，敌抢占制高点反扑，红五承压。",
+        "claim_refs": ["qinggangpo_battle_19350128", "yingpengding_highground_contest"],
+        "orders": [
+          {"order_key": "h5_1", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "ATTACK", "location": "qinggangpo", "priority": "URGENT", "constraints": ["拂晓发起攻击", "首先争夺制高点"]},
+          {"order_key": "h5_2", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "URGENT", "constraints": ["顶住敌反扑", "南翼阵地不容再退"]},
+          {"order_key": "h5_3", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "RESERVE", "location": "tucheng", "priority": "URGENT", "constraints": ["随时准备投入"]},
+          {"order_key": "h5_4", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": ["加强指挥所警戒"]},
+          {"order_key": "h5_5", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": ["保障土城侧后"]}
+        ],
+        "interventions": [],
+        "council": null
+      },
+      {
+        "turn": 6,
+        "node_key": "crisis_intervention",
+        "summary": "危机三干预：干部团反冲击、总司令赴前线、红二师星夜回援。",
+        "claim_refs": ["cadre_regiment_counterattack_19350128", "zhu_de_frontline_tucheng", "red_2_division_recall_19350128"],
+        "orders": [
+          {"order_key": "h6_1", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "ATTACK", "location": "yingpengding", "priority": "URGENT", "constraints": ["短促突击夺回制高点", "得手即转入防御"]},
+          {"order_key": "h6_2", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "MARCH", "location": "qinggangpo", "priority": "URGENT", "constraints": ["星夜回援", "到达后先作第二预备队"]},
+          {"order_key": "h6_3", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "HIGH", "constraints": ["停止扩大攻势，稳住正面"]},
+          {"order_key": "h6_4", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "HIGH", "constraints": ["南翼收口，收拢伤员"]},
+          {"order_key": "h6_5", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": []},
+          {"order_key": "h6_6", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": []}
+        ],
+        "interventions": [
+          {"intervention_key": "COMMIT_CADRE_REGIMENT", "claim_ref": "cadre_regiment_counterattack_19350128"},
+          {"intervention_key": "ZHU_DE_FRONTLINE", "claim_ref": "zhu_de_frontline_tucheng"},
+          {"intervention_key": "RECALL_RED_2_DIVISION", "claim_ref": "red_2_division_recall_19350128"}
+        ],
+        "council": null
+      },
+      {
+        "turn": 7,
+        "node_key": "westward_decision",
+        "summary": "军委会议决定撤出战斗、西渡赤水；连夜架桥、疑兵掩护。",
+        "claim_refs": ["tucheng_meeting_westward_19350128", "pontoon_bridges_door_planks"],
+        "orders": [
+          {"order_key": "h7_1", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "PREPARE_CROSSING", "location": "hunxikou", "priority": "URGENT", "constraints": ["工兵连夜以门板架设浮桥", "机关辎重轻装"]},
+          {"order_key": "h7_2", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "FEINT", "location": "xishui_donghuang", "priority": "NORMAL", "constraints": ["东面留火光假营地", "掩护主力转移"]},
+          {"order_key": "h7_3", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "WITHDRAW", "location": "tucheng", "priority": "HIGH", "constraints": ["逐次撤出战斗", "交替掩护"]},
+          {"order_key": "h7_4", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "qinggangpo", "priority": "HIGH", "constraints": ["担任后卫，压住追敌"]},
+          {"order_key": "h7_5", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "DEFEND", "location": "qinggangpo", "priority": "NORMAL", "constraints": ["接应各部撤出"]},
+          {"order_key": "h7_6", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "WITHDRAW", "location": "tucheng", "priority": "HIGH", "constraints": ["撤出突击位置", "掩护军委机关"]},
+          {"order_key": "h7_7", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "MARCH", "location": "yuanhou", "priority": "HIGH", "constraints": ["向猿猴场渡口开进"]}
+        ],
+        "interventions": [
+          {"intervention_key": "PREPARE_WEST_CROSSING", "claim_ref": "tucheng_meeting_westward_19350128"}
+        ],
+        "council": {
+          "topic": "CROSS_WEST",
+          "resolution": "prepare_crossing",
+          "attendees": ["mao_zedong", "zhou_enlai", "zhu_de", "liu_bocheng"],
+          "claim_ref": "tucheng_meeting_westward_19350128",
+          "note": "剧情化会议表达，非史实记录；对应史实锚点：1935-01-28 夜土城会议决定撤出战斗、西渡赤水"
+        }
+      },
+      {
+        "turn": 8,
+        "node_key": "cross_chishui",
+        "summary": "拂晓分三渡口西渡：浑溪口、蔡家沱、猿猴场；红五后卫最后过河。",
+        "claim_refs": ["yidu_crossing_19350129", "crossing_three_ferries"],
+        "orders": [
+          {"order_key": "h8_1", "at_phase": "TURN_START", "target_unit": "junwei_column", "action": "PREPARE_CROSSING", "location": "hunxikou", "priority": "URGENT", "constraints": ["军委机关与纵队先渡", "伤员随队安置"]},
+          {"order_key": "h8_2", "at_phase": "TURN_START", "target_unit": "red_3_corps", "action": "PREPARE_CROSSING", "location": "hunxikou", "priority": "HIGH", "constraints": ["按序列过桥，不得拥挤"]},
+          {"order_key": "h8_3", "at_phase": "TURN_START", "target_unit": "red_9_corps", "action": "PREPARE_CROSSING", "location": "caijiatuo", "priority": "HIGH", "constraints": ["撤收佯动后转进蔡家沱"]},
+          {"order_key": "h8_4", "at_phase": "TURN_START", "target_unit": "red_1_corps", "action": "PREPARE_CROSSING", "location": "yuanhou", "priority": "HIGH", "constraints": ["自猿猴场渡河"]},
+          {"order_key": "h8_5", "at_phase": "TURN_START", "target_unit": "red_2_division", "action": "PREPARE_CROSSING", "location": "caijiatuo", "priority": "HIGH", "constraints": ["随主力序列渡河"]},
+          {"order_key": "h8_6", "at_phase": "TURN_START", "target_unit": "cadre_regiment", "action": "PREPARE_CROSSING", "location": "hunxikou", "priority": "NORMAL", "constraints": ["随军委纵队"]},
+          {"order_key": "h8_7", "at_phase": "TURN_START", "target_unit": "red_5_corps", "action": "DEFEND", "location": "tucheng", "priority": "HIGH", "constraints": ["后卫压住追敌至主力渡毕"]},
+          {"order_key": "h8_8", "at_phase": "TURN_END", "target_unit": "red_5_corps", "action": "PREPARE_CROSSING", "location": "hunxikou", "priority": "HIGH", "constraints": ["最后梯队渡河", "过河后撤收浮桥"]}
+        ],
+        "interventions": [],
+        "council": null
+      }
+    ]
+  }
+}

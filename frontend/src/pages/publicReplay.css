@@ -1,0 +1,28 @@
+/* PublicReplay 公开回放页附加样式（F1 自有文件；纸质战报通用样式复用 index.css .report 系列） */
+
+.public-replay .pr-meta {
+  font-size: 12px;
+  color: #6b5b3a;
+  margin-top: 4px;
+}
+
+.public-replay .pr-summary {
+  font-size: 13.5px;
+  margin-top: 14px;
+  white-space: pre-wrap;
+}
+
+.public-replay .pr-footer {
+  margin-top: 32px;
+  border-top: 1px dashed #c9b98e;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.public-replay a.pr-cta {
+  display: inline-block;
+  text-decoration: none;
+}

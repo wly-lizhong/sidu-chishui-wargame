@@ -1,0 +1,204 @@
+/* ============ TheaterFxLayer + 危机聚焦（L2 演出，sandbox §9.3/§9.4）============ */
+/* F3 自建样式文件：由 TheaterFxLayer.tsx / TacticalTheater.tsx import，不动 index.css 主体 */
+
+.tfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* 暂停冻结：所有 CSS 动画停帧（transition 由播放循环停摆自然冻结） */
+.tfx-layer.tfx-paused,
+.tfx-layer.tfx-paused * {
+  animation-play-state: paused !important;
+}
+
+.tfx-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4; /* 在节点(z5)/棋子(z10)之下 */
+  overflow: visible;
+}
+.tfx-dom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12; /* 烟/闪光盖过棋子，均为半透明不遮判读 */
+}
+
+/* —— 冲锋波次前锋线（蓝色短弧阵列沿轴线推进，寿命 = 一个 tick 窗）—— */
+.tfx-wave {
+  stroke: var(--chuan-blue);
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: tfx-wave-advance linear forwards;
+}
+@keyframes tfx-wave-advance {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 0.9; }
+  82% { opacity: 0.75; }
+  100% { transform: translate(var(--fx-dx), var(--fx-dy)); opacity: 0; }
+}
+
+/* —— 波次被击退：前锋线破碎成短划，反向回退渐隐 —— */
+.tfx-break {
+  stroke: var(--chuan-blue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: tfx-break-fall ease-out forwards;
+}
+@keyframes tfx-break-fall {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(var(--fx-dx), var(--fx-dy)); opacity: 0; }
+}
+
+/* —— 阵地火线：双色曳光虚线相向流动（CONTESTED 节点 ↔ 前驱锚点）—— */
+.tfx-fireline-red {
+  stroke: var(--red-army);
+  stroke-width: 3;
+  stroke-dasharray: 14 22;
+  opacity: 0.85;
+  animation: tfx-dash-flow 1.1s linear infinite;
+}
+.tfx-fireline-blue {
+  stroke: var(--chuan-blue);
+  stroke-width: 3;
+  stroke-dasharray: 14 22;
+  opacity: 0.85;
+  animation: tfx-dash-flow-rev 1.3s linear infinite;
+}
+@keyframes tfx-dash-flow { to { stroke-dashoffset: -72; } }
+@keyframes tfx-dash-flow-rev { to { stroke-dashoffset: 72; } }
+
+/* —— 守方阵地条下缘泛白闪（频率≤3Hz 防光敏；duration 由组件按 pressureHz 注入）—— */
+.tfx-strain {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: tfx-strain-blink linear infinite;
+}
+@keyframes tfx-strain-blink {
+  0%, 55%, 100% { opacity: 0; }
+  20%, 35% { opacity: 0.8; }
+}
+
+/* —— 氛围光效（DOM 层）—— */
+.tfx-glow {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(232, 140, 48, 0.5) 0%, rgba(214, 106, 34, 0.24) 45%, transparent 70%);
+  animation: tfx-breathe ease-in-out infinite alternate;
+}
+@keyframes tfx-breathe {
+  from { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); }
+  to { opacity: 0.85; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.tfx-smoke {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(210, 205, 195, 0.7), rgba(160, 155, 145, 0.35) 60%, transparent 78%);
+  animation: tfx-smoke-rise linear forwards;
+}
+@keyframes tfx-smoke-rise {
+  0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(1.9); }
+}
+
+/* 全场尘霾（单 div，"血战整日"浑浊感） */
+.tfx-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(120, 110, 95, 0.08), rgba(90, 82, 70, 0.16));
+  mix-blend-mode: multiply;
+  animation: tfx-haze-drift 14s ease-in-out infinite alternate;
+}
+@keyframes tfx-haze-drift {
+  from { opacity: 0.5; }
+  to { opacity: 0.9; }
+}
+
+/* 渡口河光（FERRY_GLOW） */
+.tfx-ferry-glow {
+  position: absolute;
+  width: 130px;
+  height: 64px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(140, 190, 220, 0.6), rgba(140, 190, 220, 0.22) 55%, transparent 78%);
+  animation: tfx-breathe 1.8s ease-in-out infinite alternate;
+}
+
+/* 援军抵达/士气提振闪光（REINFORCE_FLASH） */
+.tfx-flash {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.85), transparent 65%);
+  opacity: 0;
+  animation: tfx-flash-out ease-out forwards;
+}
+@keyframes tfx-flash-out {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+
+/* 阶段切换全场脉冲（PHASE_PULSE） */
+.tfx-phase-pulse {
+  position: absolute;
+  inset: 0;
+  background: rgba(239, 230, 206, 0.2);
+  opacity: 0;
+  animation: tfx-phase ease-out forwards;
+}
+@keyframes tfx-phase {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============ 危机聚焦（§9.3 军委指挥所受威胁；§9.4 镜头基线抬升不回全景）============ */
+
+.stage-camera {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s ease-in-out; /* 1.2s 推近 */
+  will-change: transform;
+}
+.theater-stage.crisis-focus .stage-camera {
+  transform: scale(1.4); /* origin 由组件按 qgp_hq 锚点百分比注入 */
+}
+.theater-stage.crisis-hold .stage-camera {
+  transform: scale(1.15); /* 基线抬升保持，不回全景 */
+  transition: transform 2s ease-in-out;
+}
+
+/* hq 节点帐内灯光急闪 2 次 */
+.tac-node.hq-flash .tn-name {
+  animation: tfx-hq-flash 0.5s steps(2) 4;
+}
+@keyframes tfx-hq-flash {
+  0% { background: rgba(255, 235, 180, 0.95); }
+  50% { background: rgba(165, 48, 42, 0.85); color: #fff; }
+  100% { background: transparent; }
+}
+
+/* 电讯流置顶危机急电卡 */
+.theater-log .tg-card.crisis-card {
+  border-left: 3px solid var(--danger);
+  background: #f3e0d4;
+  animation: blink 1.2s 3;
+}

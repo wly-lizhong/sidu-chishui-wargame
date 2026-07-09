@@ -1,0 +1,174 @@
+/* 情报迷雾 UI（F2 所有权文件）：虚影三层 / 情报卡 / 火漆章 / 复核三态 —— sandbox-visual-spec §7 */
+
+/* ===== 沙盘虚影组合件（DivIcon html 内） ===== */
+.intel-ghost {
+  position: relative;
+  display: inline-block;
+}
+.intel-ghost .conf-ring {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.intel-ghost .conflict-mark {
+  color: var(--warn, #c9a227);
+  font-weight: 700;
+  margin-left: 2px;
+}
+/* 冲突时可信度环降档闪烁一次（§7.5 冲突暴露期） */
+.intel-ghost.intel-conflict .conf-ring {
+  animation: ring-blink 0.9s ease-out 1;
+}
+@keyframes ring-blink {
+  0% { opacity: 1; }
+  35% { opacity: 0.25; }
+  70% { opacity: 1; }
+  85% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+/* INTEL_VERIFIED 翻转 → 虚影一次性聚焦脉冲（§7.4-2） */
+.intel-pulse .piece {
+  animation: intel-pulse 1.4s ease-out 1;
+}
+@keyframes intel-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(79, 138, 107, 0.85); }
+  60% { box-shadow: 0 0 0 14px rgba(79, 138, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 138, 107, 0); }
+}
+
+/* ===== 情报卡（D1 流 / 敌情速报区共用） ===== */
+.intel-card {
+  border-left: 3px solid var(--chuan-blue, #4a6b8a);
+}
+.intel-card .intel-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #6b5b3a;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+.intel-card .intel-head .conf-ring {
+  flex: none;
+}
+.intel-conf-num {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.intel-headline {
+  font-weight: 700;
+  color: var(--ink, #1b1b1b);
+}
+
+/* 来源火漆章（§7.2 五源章） */
+.intel-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d0533f, #7a241a);
+  color: #f6e8c8;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px rgba(246, 232, 200, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+  flex: none;
+  cursor: default;
+}
+
+/* §7.5 编制字样两态：
+   a) 所有 RADIO_INTERCEPT 一律虚线下划线 + hover 惯例差异提示（不暴露哪份被误译） */
+.scale-radio {
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+/* b) 口径冲突存疑：--warn 色 + 虚线下划线 + 前缀 ?；禁用删除线（删除线只用于"已被证伪"） */
+.scale-conflict {
+  color: var(--warn, #c9a227);
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+.conflict-stamp {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1.5px solid #8a2a1c;
+  color: #8a2a1c;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  transform: rotate(-6deg);
+  white-space: nowrap;
+}
+
+/* 复核区三态 */
+.verify-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.verify-row .verify-hint {
+  font-size: 10.5px;
+  color: var(--calm-grey, #8a8f98);
+}
+.verify-btn {
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid #b39d6d;
+  border-radius: 3px;
+  background: transparent;
+  color: #6b5b3a;
+  cursor: pointer;
+}
+.verify-btn:hover:not(:disabled) {
+  border-color: var(--lamp-amber, #e8a13c);
+  color: var(--lamp-amber, #e8a13c);
+}
+.verify-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.verify-pending {
+  font-size: 11px;
+  color: #6b5b3a;
+}
+.verify-stamp {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 2px solid #a5321f;
+  color: #a5321f;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  transform: rotate(-8deg);
+  animation: stamp-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) 1;
+}
+@keyframes stamp-in {
+  0% { transform: rotate(-8deg) scale(2); opacity: 0; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+.verify-notice {
+  font-size: 11px;
+  color: var(--warn, #c9a227);
+  margin-top: 3px;
+}
+
+/* ===== D1 顶部「敌情速报」区 ===== */
+.intel-brief-strip {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #b39d6d;
+}
+.intel-brief-strip .strip-title {
+  font-size: 12px;
+  color: #6b5b3a;
+  font-weight: 700;
+  margin: 4px 0 6px;
+}

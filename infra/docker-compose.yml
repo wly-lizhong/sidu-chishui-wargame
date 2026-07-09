@@ -1,0 +1,40 @@
+# 开发用：只起 PG/Redis（混合模式——api/worker/前端本机跑热重载）
+# 用法：docker compose -f infra/docker-compose.yml up -d
+name: siduchishui
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: siduchishui-postgres
+    environment:
+      POSTGRES_USER: siduchishui
+      POSTGRES_PASSWORD: siduchishui_dev
+      POSTGRES_DB: siduchishui
+    ports:
+      - "5433:5432"   # 宿主 5433 防本机冲突（conventions §7）
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siduchishui -d siduchishui"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: siduchishui-redis
+    # stop-writes-on-bgsave-error no：磁盘瞬时打满时不拒写，避免 Celery worker 静默猝死
+    command: redis-server --stop-writes-on-bgsave-error no --appendonly no
+    ports:
+      - "6380:6379"   # 宿主 6380 防本机冲突（conventions §7）
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  redisdata:

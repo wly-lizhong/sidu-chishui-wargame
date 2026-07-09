@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1536" viewBox="0 0 2048 1536">
+  <!-- M1 占位战略底图（程序手绘）：坐标 = conventions §2 norm × (2048/1000, 1536/1000)。
+       历史战役艺术化沙盘，非测绘导航地图。底图不承载寻路逻辑。 -->
+  <defs>
+    <radialGradient id="lamp" cx="0.28" cy="0.22" r="1.05">
+      <stop offset="0" stop-color="#b3a682"/>
+      <stop offset="0.55" stop-color="#a89b7c"/>
+      <stop offset="1" stop-color="#8f8264"/>
+    </radialGradient>
+    <linearGradient id="eastSmoke" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#4a4136" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4a4136" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="southPressure" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#37456F" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#37456F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 地表基色（灯光渐变） -->
+  <rect width="2048" height="1536" fill="url(#lamp)"/>
+
+  <!-- 山地色块（冬季灰绿/赭石，青杠坡—营棚顶一带褶皱最密） -->
+  <g fill="#8a7f66" opacity="0.55">
+    <ellipse cx="300" cy="240" rx="180" ry="80" transform="rotate(-18 300 240)"/>
+    <ellipse cx="720" cy="300" rx="220" ry="95" transform="rotate(12 720 300)"/>
+    <ellipse cx="1150" cy="220" rx="260" ry="110" transform="rotate(-8 1150 220)"/>
+    <ellipse cx="1650" cy="330" rx="280" ry="120" transform="rotate(10 1650 330)"/>
+    <ellipse cx="1500" cy="700" rx="260" ry="110" transform="rotate(-14 1500 700)"/>
+    <ellipse cx="1250" cy="560" rx="180" ry="80" transform="rotate(20 1250 560)"/>
+    <ellipse cx="900" cy="620" rx="170" ry="75" transform="rotate(-25 900 620)"/>
+    <ellipse cx="380" cy="800" rx="200" ry="90" transform="rotate(15 380 800)"/>
+    <ellipse cx="240" cy="1180" rx="180" ry="90" transform="rotate(-10 240 1180)"/>
+    <ellipse cx="620" cy="1330" rx="230" ry="100" transform="rotate(8 620 1330)"/>
+    <ellipse cx="1180" cy="1330" rx="260" ry="110" transform="rotate(-6 1180 1330)"/>
+    <ellipse cx="1750" cy="1200" rx="260" ry="120" transform="rotate(14 1750 1200)"/>
+  </g>
+  <g fill="#7a6f55" opacity="0.5">
+    <!-- 青杠坡战场褶皱簇 -->
+    <ellipse cx="1000" cy="960" rx="120" ry="46" transform="rotate(-22 1000 960)"/>
+    <ellipse cx="1030" cy="1010" rx="130" ry="42" transform="rotate(-18 1030 1010)"/>
+    <ellipse cx="960" cy="1060" rx="120" ry="40" transform="rotate(-26 960 1060)"/>
+    <ellipse cx="1060" cy="1090" rx="110" ry="38" transform="rotate(-20 1060 1090)"/>
+    <ellipse cx="1110" cy="1030" rx="100" ry="36" transform="rotate(-24 1110 1030)"/>
+    <ellipse cx="900" cy="1000" rx="90" ry="34" transform="rotate(-30 900 1000)"/>
+  </g>
+  <g fill="#b8ab8a" opacity="0.5">
+    <ellipse cx="320" cy="260" rx="120" ry="42" transform="rotate(-18 320 260)"/>
+    <ellipse cx="1160" cy="240" rx="170" ry="60" transform="rotate(-8 1160 240)"/>
+    <ellipse cx="1660" cy="350" rx="180" ry="66" transform="rotate(10 1660 350)"/>
+    <ellipse cx="1020" cy="985" rx="90" ry="28" transform="rotate(-22 1020 985)"/>
+    <ellipse cx="640" cy="1350" rx="150" ry="55" transform="rotate(8 640 1350)"/>
+  </g>
+
+  <!-- 赤水河深切河谷阴影带 + 河道（polyline 按 conventions §2 / sandbox §4.4 控制点） -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 686 1467 C 730 1330 745 1310 758 1260 C 790 1175 818 1105 823 1084 L 809 1060 C 786 990 775 940 768 896 C 735 830 680 770 639 717 C 570 630 500 520 461 461 C 470 400 495 330 512 281 C 528 200 542 120 549 61"
+          stroke="#6b6252" stroke-width="52" opacity="0.35"/>
+    <path d="M 686 1467 C 730 1330 745 1310 758 1260 C 790 1175 818 1105 823 1084 L 809 1060 C 786 990 775 940 768 896 C 735 830 680 770 639 717 C 570 630 500 520 461 461 C 470 400 495 330 512 281 C 528 200 542 120 549 61"
+          stroke="#5E7F86" stroke-width="18"/>
+    <path d="M 686 1467 C 730 1330 745 1310 758 1260 C 790 1175 818 1105 823 1084 L 809 1060 C 786 990 775 940 768 896 C 735 830 680 770 639 717 C 570 630 500 520 461 461 C 470 400 495 330 512 281 C 528 200 542 120 549 61"
+          stroke="#8A7F66" stroke-width="4" opacity="0.7"/>
+  </g>
+
+  <!-- 小径（土黄细虚线，视觉参考，不承载寻路） -->
+  <g stroke="#9c8a5e" stroke-width="4" stroke-dasharray="10 14" fill="none" opacity="0.6">
+    <path d="M 844 1075 L 946 1025"/>
+    <path d="M 946 1025 L 973 1037 L 985 1063"/>
+    <path d="M 946 1025 L 934 998"/>
+    <path d="M 844 1075 L 809 1060"/>
+    <path d="M 809 1060 L 768 896 L 639 717"/>
+    <path d="M 639 717 L 563 512 L 461 461"/>
+    <path d="M 461 461 L 383 384"/>
+    <path d="M 461 461 L 512 281"/>
+    <path d="M 985 1063 L 1741 948"/>
+    <path d="M 844 1075 L 127 1152"/>
+  </g>
+
+  <!-- 东缘川军来向烟尘 / 南缘中央军压力带 -->
+  <rect x="1798" y="0" width="250" height="1536" fill="url(#eastSmoke)"/>
+  <rect x="0" y="1416" width="2048" height="120" fill="url(#southPressure)"/>
+
+  <!-- 14 地点圆点 + 双名标签（主名=1935 历史名，副名=今名） -->
+  <g font-family="'Noto Serif SC','SimSun',serif" fill="#2b2118">
+    <!-- tucheng 412,700 -->
+    <circle cx="844" cy="1075" r="9" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2.5"/>
+    <text x="826" y="1112" font-size="26" font-weight="600" text-anchor="end">土城</text>
+    <text x="826" y="1134" font-size="14" opacity="0.62" text-anchor="end">习水县土城镇</text>
+    <!-- qinggangpo 462,667 -->
+    <circle cx="946" cy="1025" r="8" fill="#7A241A" stroke="#EFE6CE" stroke-width="2.5"/>
+    <text x="946" y="1002" font-size="24" font-weight="600" text-anchor="middle">青杠坡</text>
+    <text x="946" y="984" font-size="13" opacity="0.62" text-anchor="middle">土城东北约3km</text>
+    <!-- yingpengding 475,675 -->
+    <circle cx="973" cy="1037" r="6" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="990" y="1040" font-size="18" font-weight="600">营棚顶</text>
+    <text x="990" y="1056" font-size="12" opacity="0.62">青杠坡制高点</text>
+    <!-- yongansi 456,650 -->
+    <circle cx="934" cy="998" r="6" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="918" y="988" font-size="18" font-weight="600" text-anchor="end">永安寺</text>
+    <text x="918" y="1004" font-size="12" opacity="0.62" text-anchor="end">青杠坡战场要点</text>
+    <!-- loufengya 481,692 -->
+    <circle cx="985" cy="1063" r="6" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="1000" y="1080" font-size="18" font-weight="600">漏风垭</text>
+    <text x="1000" y="1096" font-size="12" opacity="0.62">青杠坡战场要点</text>
+    <!-- hunxikou 395,690 -->
+    <circle cx="809" cy="1060" r="7" fill="#3d5a61" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="792" y="1052" font-size="20" font-weight="600" text-anchor="end">浑溪口</text>
+    <text x="792" y="1069" font-size="12" opacity="0.62" text-anchor="end">土城渡口</text>
+    <!-- caijiatuo 375,583 -->
+    <circle cx="768" cy="896" r="7" fill="#3d5a61" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="786" y="900" font-size="20" font-weight="600">蔡家沱</text>
+    <text x="786" y="917" font-size="12" opacity="0.62">渡口</text>
+    <!-- yuanhou 312,467 -->
+    <circle cx="639" cy="717" r="7" fill="#3d5a61" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="657" y="721" font-size="20" font-weight="600">猿猴场</text>
+    <text x="657" y="738" font-size="12" opacity="0.62">今元厚镇，渡口</text>
+    <!-- bingan 225,300 -->
+    <circle cx="461" cy="461" r="8" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2.5"/>
+    <text x="480" y="465" font-size="22" font-weight="600">丙安</text>
+    <text x="480" y="483" font-size="13" opacity="0.62">丙安古镇</text>
+    <!-- fuxingchang 187,250 -->
+    <circle cx="383" cy="384" r="8" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2.5"/>
+    <text x="366" y="376" font-size="22" font-weight="600" text-anchor="end">复兴场</text>
+    <text x="366" y="394" font-size="13" opacity="0.62" text-anchor="end">赤水受挫点之一</text>
+    <!-- huangpidong 275,333 -->
+    <circle cx="563" cy="512" r="7" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2"/>
+    <text x="581" y="516" font-size="20" font-weight="600">黄陂洞</text>
+    <text x="581" y="533" font-size="12" opacity="0.62">赤水受挫点之一</text>
+    <!-- chishuicheng 250,183 -->
+    <circle cx="512" cy="281" r="9" fill="#4a3b28" stroke="#EFE6CE" stroke-width="2.5"/>
+    <text x="532" y="285" font-size="24" font-weight="600">赤水城</text>
+    <text x="532" y="304" font-size="13" opacity="0.62">赤水县城方向</text>
+    <!-- gulin_exit 62,750（方向字牌） -->
+    <text x="127" y="1152" font-size="24" font-weight="600" opacity="0.85">← 古蔺方向</text>
+    <text x="127" y="1174" font-size="13" opacity="0.6">西渡后出口（河西）</text>
+    <!-- xishui_donghuang 850,617（方向字牌） -->
+    <text x="1741" y="948" font-size="24" font-weight="600" opacity="0.85" text-anchor="end">习水/东皇 →</text>
+    <text x="1741" y="970" font-size="13" opacity="0.6" text-anchor="end">敌东侧方向</text>
+  </g>
+
+  <!-- 烘焙水印（双保险，DOM 角标另有一份） -->
+  <text x="2028" y="1512" font-family="'Noto Sans SC',sans-serif" font-size="20"
+        fill="#2b2118" opacity="0.45" text-anchor="end">历史战役艺术化沙盘，非测绘导航地图</text>
+  <text x="24" y="1512" font-family="'Noto Sans SC',sans-serif" font-size="16"
+        fill="#2b2118" opacity="0.4">比例示意：约十里（示意） · 北 ↑</text>
+</svg>

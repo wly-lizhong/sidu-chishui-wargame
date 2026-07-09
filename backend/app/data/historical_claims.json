@@ -1,0 +1,691 @@
+{
+  "seed_version": "seed_v1_20260706",
+  "entries": [
+    {
+      "claim_key": "zunyi_meeting_reorientation_193501",
+      "category": "EVENT",
+      "statement": "1935 年 1 月中旬遵义会议召开，纠正错误军事路线，事实上确立了毛泽东在党和红军中的领导地位；会后中央红军决定北上，准备渡过长江与红四方面军会合。",
+      "event_date": "1935-01-15/1935-01-17",
+      "location_key": null,
+      "subjects": ["mao_zedong", "zhou_enlai", "zhu_de"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《伟大转折，打开革命新局面》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/01/29/ARTI1611876739282786.shtml", "accessed_date": "2026-07-06", "note": "遵义会议与转兵背景"},
+        {"level": "A", "title": "《中国革命从这里转折》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/04/16/ARTI1618535655307143.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 95,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "开局背景交代锚点；核心政治结论不可篡改（compliance §7 红线）"
+    },
+    {
+      "claim_key": "north_cross_yangtze_plan_193501",
+      "category": "EVENT",
+      "statement": "1935 年 1 月下旬，中央红军按既定方针经赤水河流域北进，拟夺取赤水县城并相机北渡长江入川，与红四方面军会合。",
+      "event_date": "1935-01-19/1935-01-24",
+      "location_key": "chishuicheng",
+      "subjects": ["junwei_column", "red_1_corps", "red_3_corps"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "《土城会议：拉开四渡赤水的序幕》", "publisher": "中华人民共和国国防部", "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/16440082.html", "accessed_date": "2026-07-06", "note": "北渡长江计划背景"}
+      ],
+      "source_level_best": "A",
+      "confidence": 92,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 1-2『为什么要去赤水、为什么想北渡长江』的目标感锚点"
+    },
+    {
+      "claim_key": "tucheng_occupation_19350124",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 24 日前后，中央红军先头部队进占黔北土城（今习水县土城镇），主力陆续进抵土城及其附近地域。",
+      "event_date": "1935-01-24",
+      "location_key": "tucheng",
+      "subjects": ["junwei_column", "red_3_corps"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "四渡赤水纪念馆战役年表", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 92,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 1 节点事件锚点"
+    },
+    {
+      "claim_key": "huangpidong_setback_19350125",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 25 日前后，红一军团方向部队向赤水城推进途中在黄陂洞一带受川军先行布防部队阻击，攻击受挫。",
+      "event_date": "1935-01-25/1935-01-26",
+      "location_key": "huangpidong",
+      "subjects": ["red_1_corps", "chishui_garrison"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": "北取赤水受挫过程"},
+        {"level": "B", "title": "中央红军长征战史类学术著作（赤水方向作战章节）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": "具体日期与部队序列口径存差异"}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 2 北线受挫锚点之一；游戏内落点为艺术化处理"
+    },
+    {
+      "claim_key": "fuxingchang_setback_19350126",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 25 至 26 日间，红军北进部队在复兴场（今赤水复兴镇）方向与川军接战失利，北取赤水计划受阻。",
+      "event_date": "1935-01-25/1935-01-26",
+      "location_key": "fuxingchang",
+      "subjects": ["red_2_division", "chishui_garrison"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "中央红军长征战史类学术著作（赤水方向作战章节）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": "参战部队序列口径存差异"}
+      ],
+      "source_level_best": "A",
+      "confidence": 82,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 2 北线受挫锚点之二；游戏内以红二师方向表现，为艺术化简化"
+    },
+    {
+      "claim_key": "chishuicheng_chuanjun_defense",
+      "category": "EVENT",
+      "statement": "红军北进之前，川军已奉命沿长江南岸及赤水河一线先敌布防，赤水县城方向驻有守备兵力并不断得到增援，红军夺取赤水城的企图未能实现。",
+      "event_date": "1935-01-22/1935-01-28",
+      "location_key": "chishuicheng",
+      "subjects": ["chishui_garrison", "pan_wenhua", "liu_xiang"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": "川军先敌布防"},
+        {"level": "B", "title": "川军防堵长江沿线部署考订（学术论文/军史著作）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "赤水城守备单位与回合 2 剧情锚点；守备兵力数值为艺术化基线"
+    },
+    {
+      "claim_key": "tucheng_enemy_strength",
+      "category": "STRENGTH",
+      "statement": "土城战役前，红军对尾追川军兵力的判断明显低于实际；战斗中川军投入兵力持续增加，实际参战规模显著超出战前情报估计（不同史料口径存差异）。",
+      "event_date": "1935-01-26/1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["guo_xunqi_group", "pan_zuo_group", "liu_bocheng"],
+      "value": {"reported_scale": "约4个团", "actual_scale": "6个团以上、逾万人（口径存差异）", "presentation": "约数+区间+口径存差异"},
+      "sources": [
+        {"level": "A", "title": "《情报失误导致土城战役最终失利》", "publisher": "中共中央党史和文献研究院", "url": "https://www.dswxyjy.org.cn/n/2014/0826/c222139-25539777.html", "accessed_date": "2026-07-06", "note": "土城战役敌情误判专文"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "中央红军长征战史类学术著作（编制与兵力考订章节）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": "旅/团编制歧义的来源依据"}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "游戏内『旅/团误译』机制（scenario-mvp §7、config.intel.mistranslation）的史实锚点；具体数字为艺术化处理"
+    },
+    {
+      "claim_key": "guo_xunqi_pursuit_command",
+      "category": "PERSON",
+      "statement": "1935 年 1 月，川军将领郭勋祺率部尾追中央红军至土城地区，为青杠坡战斗中红军的主要当面之敌；其部在川军中战力较强。",
+      "event_date": "1935-01-24/1935-01-29",
+      "location_key": "xishui_donghuang",
+      "subjects": ["guo_xunqi", "guo_xunqi_group"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": "追击部队指挥关系"},
+        {"level": "B", "title": "川军将领传记/人物志（郭勋祺条目）", "publisher": "地方志与军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 88,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "敌方主对手人物锚点；呈现遵 compliance §3：不丑化不美化"
+    },
+    {
+      "claim_key": "chuanjun_reinforcement_continuous",
+      "category": "STRENGTH",
+      "statement": "青杠坡战斗过程中，川军后续部队不断到达战场，参战兵力持续增加，红军以歼灭战开局的战斗逐渐演变为对消耗不利的攻坚拉锯。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["guo_xunqi_group", "pan_zuo_group"],
+      "value": {"reported_scale": "战前估约4个团", "actual_scale": "战中增至6个团以上（口径存差异）", "presentation": "约数+区间+口径存差异"},
+      "sources": [
+        {"level": "A", "title": "《情报失误导致土城战役最终失利》", "publisher": "中共中央党史和文献研究院", "url": "https://www.dswxyjy.org.cn/n/2014/0826/c222139-25539777.html", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 5-6 敌援不断的剧情锚点；郭部/潘佐部 engine 侧兵力真值以此为基线艺术化"
+    },
+    {
+      "claim_key": "qinggangpo_battle_19350128",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 28 日拂晓起，中央红军以红三、红五军团等部在土城以东青杠坡地区对尾追川军发起攻击，战斗异常激烈，双方反复拉锯，红军未能达成歼灭当面之敌的企图。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["red_3_corps", "red_5_corps", "guo_xunqi_group", "peng_dehuai", "dong_zhentang"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "《土城会议：拉开四渡赤水的序幕》", "publisher": "中华人民共和国国防部", "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/16440082.html", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 93,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 4-6 主战事件锚点"
+    },
+    {
+      "claim_key": "yingpengding_highground_contest",
+      "category": "EVENT",
+      "statement": "青杠坡战斗中，营棚顶等制高点为双方反复争夺的要点，川军一度据险反扑，红军阵地承受重大压力。",
+      "event_date": "1935-01-28",
+      "location_key": "yingpengding",
+      "subjects": ["red_3_corps", "guo_xunqi_group"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆土城战役展陈（青杠坡战场要点）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "参战将领回忆录（青杠坡战斗章节）", "publisher": "回忆录出版物", "url": null, "accessed_date": null, "note": "要点争夺细节口径存差异"}
+      ],
+      "source_level_best": "A",
+      "confidence": 80,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "战术剧场制高点节点（yingpengding）的史实锚点"
+    },
+    {
+      "claim_key": "cadre_regiment_counterattack_19350128",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 28 日青杠坡战斗危急时刻，军委投入最后预备队干部团发起反冲击，稳住战场态势，掩护中央机关安全；干部团由各级骨干组成，是军委直接掌握的精锐。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["cadre_regiment", "chen_geng"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "《红军干部团：长征中的“流动学校”》", "publisher": "共产党员网", "url": "https://www.12371.cn/2024/02/01/ARTI1706745563200490.shtml", "accessed_date": "2026-07-06", "note": "干部团性质与土城反冲击"}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 6 干预 COMMIT_CADRE_REGIMENT 的史实锚点"
+    },
+    {
+      "claim_key": "zhu_de_frontline_tucheng",
+      "category": "EVENT",
+      "statement": "土城战斗危急时刻，红军总司令朱德亲赴前线指挥作战，对稳定部队军心起了重要作用（具体时点与细节各史料口径存差异）。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["zhu_de"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆土城战役展陈", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "《朱德自述》及相关回忆资料", "publisher": "共产党员网", "url": "https://fuwu.12371.cn/2014/07/01/ARTI1404207751641420_all.shtml", "accessed_date": "2026-07-06", "note": "履历与作风依据"}
+      ],
+      "source_level_best": "A",
+      "confidence": 82,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 6 干预 ZHU_DE_FRONTLINE 的史实锚点"
+    },
+    {
+      "claim_key": "red_2_division_recall_19350128",
+      "category": "EVENT",
+      "statement": "青杠坡战斗吃紧后，军委急令位于北线的红一军团部队（红二师方向）星夜回援土城，回援部队于长途山路行军后投入战场方向（到达时间与投入方式口径存差异）。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["red_2_division", "red_1_corps", "lin_biao"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "中央红军长征战史类学术著作（土城战役回援部署）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 82,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 6 干预 RECALL_RED_2_DIVISION 的史实锚点"
+    },
+    {
+      "claim_key": "tucheng_meeting_westward_19350128",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 28 日夜至 29 日凌晨，中央政治局和军委主要领导人在土城召开紧急会议，鉴于敌情变化决定撤出青杠坡战斗、放弃由赤水北渡长江的原计划，西渡赤水河向古蔺、叙永方向转移。",
+      "event_date": "1935-01-28",
+      "location_key": "tucheng",
+      "subjects": ["mao_zedong", "zhou_enlai", "zhu_de", "liu_bocheng", "junwei_column"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《土城会议：拉开四渡赤水的序幕》", "publisher": "中华人民共和国国防部", "url": "https://www.mod.gov.cn/gfbw/gfjy_index/js_214151/16440082.html", "accessed_date": "2026-07-06", "note": "土城会议决策"},
+        {"level": "A", "title": "《毛泽东在四渡赤水战役指挥中的关键作用》", "publisher": "中国历史研究院", "url": "https://hrczh.cass.cn/sxqy/zgs/202502/t20250228_5854073.shtml", "accessed_date": "2026-07-06", "note": "止损转向的战略评价"}
+      ],
+      "source_level_best": "A",
+      "confidence": 93,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 7 最大决策点的史实锚点；『止损转向』教学主题的来源"
+    },
+    {
+      "claim_key": "yidu_crossing_19350129",
+      "category": "EVENT",
+      "statement": "1935 年 1 月 29 日凌晨起，中央红军主力分由土城浑溪口、蔡家沱及猿猴场（今元厚）等渡口西渡赤水河，即『一渡赤水』。",
+      "event_date": "1935-01-29",
+      "location_key": "hunxikou",
+      "subjects": ["junwei_column", "red_1_corps", "red_3_corps", "red_5_corps", "red_9_corps"],
+      "value": {"crossing_sites": ["hunxikou", "caijiatuo", "yuanhou"]},
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "《伟大转折，打开革命新局面》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/01/29/ARTI1611876739282786.shtml", "accessed_date": "2026-07-06", "note": "日期与渡口交叉印证"}
+      ],
+      "source_level_best": "A",
+      "confidence": 95,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 8 结算与复盘『史实线』对照的基准事件"
+    },
+    {
+      "claim_key": "crossing_three_ferries",
+      "category": "LOCATION",
+      "statement": "一渡赤水的主要渡河点为土城浑溪口、蔡家沱和猿猴场（今元厚）方向的渡口，红军在部分渡口以门板等材料架设浮桥渡河。",
+      "event_date": "1935-01-29",
+      "location_key": "caijiatuo",
+      "subjects": ["junwei_column", "red_1_corps", "red_9_corps"],
+      "value": {"crossing_sites": ["hunxikou", "caijiatuo", "yuanhou"]},
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表与渡口展陈", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "赤水河沿岸地方志（渡口条目）", "publisher": "地方志出版物", "url": null, "accessed_date": null, "note": "渡口今名对照"}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "沙盘三渡口打点与 config.crossing.sites 的地点锚点"
+    },
+    {
+      "claim_key": "pontoon_bridges_door_planks",
+      "category": "ARTIFACT",
+      "statement": "一渡赤水前夜，红军工兵在浑溪口、蔡家沱等渡口征集门板、绳索等民间材料连夜架设浮桥；沿岸群众以门板助渡成为四渡赤水纪念叙事中的著名细节。",
+      "event_date": "1935-01-28/1935-01-29",
+      "location_key": "hunxikou",
+      "subjects": ["junwei_column"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆展陈（架桥渡河部分）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "长征沿线群众支援史料汇编", "publisher": "党史资料出版物", "url": null, "accessed_date": null, "note": "细节口径存差异"}
+      ],
+      "source_level_best": "A",
+      "confidence": 80,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "回合 7-8 架桥剧情与档案馆装备/器物条目锚点"
+    },
+    {
+      "claim_key": "tucheng_casualties_range",
+      "category": "CASUALTY",
+      "statement": "土城（青杠坡）战斗红军伤亡约 3000 至 4000 人，不同史料口径存差异。",
+      "event_date": "1935-01-28",
+      "location_key": "qinggangpo",
+      "subjects": ["red_3_corps", "red_5_corps", "cadre_regiment"],
+      "value": {"low": 3000, "high": 4000, "unit": "人", "presentation": "约数+区间+口径存差异"},
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆土城战役展陈", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "参战将领回忆录（土城战斗章节）", "publisher": "回忆录出版物", "url": null, "accessed_date": null, "note": "口径差异来源"}
+      ],
+      "source_level_best": "A",
+      "confidence": 80,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "config.endings.historical_casualty_benchmark 的数据来源；前端按 compliance §8 呈现，不做血腥表现"
+    },
+    {
+      "claim_key": "red_army_total_strength_193501",
+      "category": "STRENGTH",
+      "statement": "遵义会议前后中央红军全军约 3.7 万人（湘江战役后大幅减员，各史料统计口径存差异），下辖红一、三、五、九军团及军委纵队等。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["red_1_corps", "red_3_corps", "red_5_corps", "red_9_corps", "junwei_column", "cadre_regiment", "red_2_division"],
+      "value": {"low": 30000, "high": 37000, "unit": "人", "presentation": "约数+区间+口径存差异"},
+      "sources": [
+        {"level": "A", "title": "《中国革命从这里转折》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/04/16/ARTI1618535655307143.shtml", "accessed_date": "2026-07-06", "note": "遵义时期兵力概数"},
+        {"level": "B", "title": "中央红军长征战史类学术著作（兵员统计章节）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": "各军团编成数字口径存差异"}
+      ],
+      "source_level_best": "A",
+      "confidence": 80,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "units.json 红军各部 troop 艺术化基线的总量锚点（合计约 3.75 万）"
+    },
+    {
+      "claim_key": "qianjun_houzhidan_remnant",
+      "category": "STRENGTH",
+      "statement": "1935 年 1 月，黔军侯之担部在红军渡乌江、占遵义过程中屡战屡败，所部残破退往赤水河一线，战斗力与组织度均弱，其报告常成为敌方情报噪声。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["qianjun_remnant", "wang_jialie"],
+      "value": {"reported_scale": "残部数千人（口径存差异）", "presentation": "约数+区间+口径存差异"},
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表（黔军动态）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "黔军史/贵州地方志（侯之担部条目）", "publisher": "地方志出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 75,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "qianjun_remnant 单位定位（弱、情报噪声源）的锚点"
+    },
+    {
+      "claim_key": "xue_yue_pursuit_193501",
+      "category": "EVENT",
+      "statement": "1935 年 1 月，薛岳率国民党中央军追剿部队跟进入黔，对转战黔北的中央红军构成外线追压态势；红军在土城地区多停留一日，南面中央军的压力即逼近一分。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["xue_yue", "central_pressure"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表（敌军部署）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "国民党军追剿部署考订（学术论文/军史著作）", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "config.pressure_clock（薛岳压力时钟）的史实锚点"
+    },
+    {
+      "claim_key": "liu_xiang_role_193501",
+      "category": "PERSON",
+      "statement": "刘湘时任四川省政府主席、川军最高实力派，1935 年 1 月组织川军沿长江、赤水河一线防堵中央红军入川，既要阻止红军北渡长江，又提防中央军借追剿深入四川。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["liu_xiang", "chuanjun_command"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（川军防堵部署）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "川军史/四川军阀史著作（刘湘条目）", "publisher": "地方志与军史出版物", "url": null, "accessed_date": null, "note": "双重目标（防共防蒋）行为逻辑依据"}
+      ],
+      "source_level_best": "A",
+      "confidence": 88,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "敌战略决策源人物锚点；『双重账本』行为建模依据"
+    },
+    {
+      "claim_key": "pan_wenhua_role_193501",
+      "category": "PERSON",
+      "statement": "潘文华为川军将领，1935 年初任川南『剿匪』总指挥，驻泸州方向，负责长江南岸与赤水河沿线防务组织，赤水城方向川军先敌布防属其防线经营范围。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["pan_wenhua", "chishui_garrison"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（川军指挥体系）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "川军史/四川军阀史著作（潘文华条目）", "publisher": "地方志与军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "敌防线组织者人物锚点"
+    },
+    {
+      "claim_key": "jiang_jieshi_dujiao_193501",
+      "category": "PERSON",
+      "statement": "蒋介石时任国民政府军事委员会委员长，1935 年 1 月通过行营电令督促川、黔各军及中央军围堵转战黔北的中央红军，并借追剿之机加强对西南地方实力派的控制。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["jiang_jieshi"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表（敌方决策线）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "国民政府军事委员会追剿电令汇编研究", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "EVENT_SOURCE 战略事件源锚点；不可对话角色"
+    },
+    {
+      "claim_key": "wang_jialie_role_193501",
+      "category": "PERSON",
+      "statement": "王家烈时任贵州省主席兼第 25 军军长，中央红军转战黔北期间黔军节节失利，其部战力与组织度均弱，同时受中央军入黔压力，处于自保周旋状态。",
+      "event_date": "1935-01-01/1935-01-29",
+      "location_key": null,
+      "subjects": ["wang_jialie", "qianjun_remnant"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆战役年表（黔军动态）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "贵州军政史/地方志（王家烈条目）", "publisher": "地方志出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 85,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "RULE_WEAK 弱势地方军行为建模锚点；呈现不丑化"
+    },
+    {
+      "claim_key": "mao_zedong_role_193501",
+      "category": "PERSON",
+      "statement": "1935 年 1 月遵义会议后，毛泽东进入中共中央核心军事决策层；土城战役期间参与对敌情与北渡计划的判断调整，此后指挥中央红军四渡赤水，重新夺回战略主动权。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["mao_zedong"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《毛泽东在四渡赤水战役指挥中的关键作用》", "publisher": "中国历史研究院", "url": "https://hrczh.cass.cn/sxqy/zgs/202502/t20250228_5854073.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "《毛泽东选集》专题（认知框架与决策风格依据）", "publisher": "共产党员网", "url": "https://www.12371.cn/special/mzdxj/dyj/", "accessed_date": "2026-07-06", "note": "行为建模仅用于战役推演"}
+      ],
+      "source_level_best": "A",
+      "confidence": 93,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "领袖人物档案锚点；公开模式无实时 LLM（conventions §8.2）"
+    },
+    {
+      "claim_key": "zhou_enlai_role_193501",
+      "category": "PERSON",
+      "statement": "周恩来时任中共中央政治局常委、中革军委副主席，遵义会议后受党内委托在军事指挥上负最后决心的责任；土城战役与一渡赤水期间主持军事组织协调与命令落实。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["zhou_enlai"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《伟大转折，打开革命新局面》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/01/29/ARTI1611876739282786.shtml", "accessed_date": "2026-07-06", "note": "遵义会议后军事指挥分工"},
+        {"level": "B", "title": "中央领导人年谱类文献（1935 年 1 月条目）", "publisher": "党史文献出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "领袖人物档案锚点；公开模式无实时 LLM（conventions §8.2）"
+    },
+    {
+      "claim_key": "zhu_de_role_193501",
+      "category": "PERSON",
+      "statement": "朱德时任中革军委主席、中国工农红军总司令，1935 年 1 月在土城前线参与作战指挥，随后组织部队西渡赤水。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["zhu_de"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆展陈（红军指挥序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "《朱德自述》", "publisher": "共产党员网", "url": "https://fuwu.12371.cn/2014/07/01/ARTI1404207751641420_all.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 92,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "liu_bocheng_role_193501",
+      "category": "PERSON",
+      "statement": "刘伯承时任红军总参谋长兼军委纵队司令员，熟悉川军与川黔地形；土城战役期间承担敌情研判与行军路线组织，一渡赤水时参与主持渡河部署。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["liu_bocheng", "junwei_column"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "人民网资料中心《刘伯承》", "publisher": "人民网", "url": "https://cpc.people.com.cn/GB/64162/126778/126780/7490151.html", "accessed_date": "2026-07-06", "note": "职务与履历"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（红军指挥序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 92,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "peng_dehuai_role_193501",
+      "category": "PERSON",
+      "statement": "彭德怀时任红三军团军团长，青杠坡战斗中红三军团担任正面主攻方向，战后率部随主力一渡赤水。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["peng_dehuai", "red_3_corps"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "人民网资料中心《彭德怀》", "publisher": "人民网", "url": "https://cpc.people.com.cn/GB/64162/126778/126780/7490066.html", "accessed_date": "2026-07-06", "note": "职务与履历"},
+        {"level": "B", "title": "《彭德怀的本色》", "publisher": "共产党员网", "url": "https://www.12371.cn/2024/10/18/ARTI1729207547616316.shtml", "accessed_date": "2026-07-06", "note": "性格作风依据"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（参战序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 92,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "lin_biao_role_193501",
+      "category": "PERSON",
+      "statement": "林彪时任红一军团军团长，土城战役期间红一军团主力在北线赤水方向行动，所部红二师奉命回援土城，后经猿猴场方向西渡赤水。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["lin_biao", "red_1_corps", "red_2_division"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "人民网资料中心《林彪》", "publisher": "人民网", "url": "https://cpc.people.com.cn/GB/64162/126778/126780/7490123.html", "accessed_date": "2026-07-06", "note": "职务与履历"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（参战序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点；人物呈现遵 compliance §3 客观史实原则"
+    },
+    {
+      "claim_key": "nie_rongzhen_role_193501",
+      "category": "PERSON",
+      "statement": "聂荣臻时任红一军团政治委员，与军团长共同指挥红一军团北线行动与回援，负责部队政治工作与组织纪律。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["nie_rongzhen", "red_1_corps"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "四渡赤水纪念馆展陈（红军指挥序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null},
+        {"level": "B", "title": "聂荣臻回忆录（长征章节）", "publisher": "回忆录出版物", "url": null, "accessed_date": null, "note": "职务与分工依据"}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "dong_zhentang_role_193501",
+      "category": "PERSON",
+      "statement": "董振堂系宁都起义后加入红军的将领，时任红五军团军团长；长征中红五军团多次担任全军后卫，土城战役中在青杠坡方向承担防御与掩护任务。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["dong_zhentang", "red_5_corps"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "《董振堂：长征中的铁流后卫》", "publisher": "共产党员网", "url": "https://www.12371.cn/2018/10/18/ARTI1539843986717172.shtml", "accessed_date": "2026-07-06", "note": "履历与后卫作风"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（参战序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "luo_binghui_role_193501",
+      "category": "PERSON",
+      "statement": "罗炳辉时任红九军团军团长，长征中红九军团多次执行侧翼掩护、佯动牵制任务，善以小部队机动迷惑敌军。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["luo_binghui", "red_9_corps"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "《罗炳辉：打造“战略轻骑”的人民功臣》", "publisher": "共产党员网", "url": "https://www.12371.cn/2019/04/09/ARTI1554766396460130.shtml", "accessed_date": "2026-07-06", "note": "作风与任务类型依据"},
+        {"level": "A", "title": "四渡赤水纪念馆展陈（红军指挥序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "chen_geng_role_193501",
+      "category": "PERSON",
+      "statement": "陈赓时任军委干部团团长；干部团由各级军政骨干组成，兼具教学与作战职能，是军委直接掌握的最后预备队。",
+      "event_date": "1935-01-15/1935-01-29",
+      "location_key": null,
+      "subjects": ["chen_geng", "cadre_regiment"],
+      "value": null,
+      "sources": [
+        {"level": "B", "title": "《红军干部团：长征中的“流动学校”》", "publisher": "共产党员网", "url": "https://www.12371.cn/2024/02/01/ARTI1706745563200490.shtml", "accessed_date": "2026-07-06", "note": "干部团性质与团长职务"},
+        {"level": "A", "title": "四渡赤水纪念馆《解密土城战役》（参战序列）", "publisher": "四渡赤水纪念馆", "url": "https://www.sdcs1935.com/html/yanjiu/sdcs/202012/92f8c8466ec49376.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 90,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "人物档案锚点"
+    },
+    {
+      "claim_key": "yidu_strategic_value",
+      "category": "EVENT",
+      "statement": "一渡赤水使中央红军摆脱当面川军重压、跳出敌军在赤水河东岸的合围企图，是四渡赤水战役『以走制敌、机动歼敌』战略艺术的开端；四渡赤水是中央红军长征中的重要战略转折。",
+      "event_date": "1935-01-29",
+      "location_key": "gulin_exit",
+      "subjects": ["junwei_column", "mao_zedong"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《毛泽东在四渡赤水战役指挥中的关键作用》", "publisher": "中国历史研究院", "url": "https://hrczh.cass.cn/sxqy/zgs/202502/t20250228_5854073.shtml", "accessed_date": "2026-07-06", "note": null},
+        {"level": "A", "title": "《伟大转折，打开革命新局面》", "publisher": "共产党员网", "url": "https://www.12371.cn/2021/01/29/ARTI1611876739282786.shtml", "accessed_date": "2026-07-06", "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 95,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "复盘 historical_insight 评分与结局文案的战略结论锚点；核心政治结论不可篡改（scenario-mvp §1）"
+    },
+    {
+      "claim_key": "signal_bureau_intel_role_193501",
+      "category": "EVENT",
+      "statement": "长征期间军委二局承担无线电侦听破译职能，为战役决策提供敌情依据；土城战役的敌情误判亦与单一来源电讯情报未经多源核对有关（研究口径存差异）。",
+      "event_date": "1935-01-24/1935-01-29",
+      "location_key": "tucheng",
+      "subjects": ["junwei_column", "liu_bocheng"],
+      "value": null,
+      "sources": [
+        {"level": "A", "title": "《情报失误导致土城战役最终失利》", "publisher": "中共中央党史和文献研究院", "url": "https://www.dswxyjy.org.cn/n/2014/0826/c222139-25539777.html", "accessed_date": "2026-07-06", "note": "情报链路与误判分析"},
+        {"level": "B", "title": "军委二局史料与研究著作", "publisher": "军史出版物", "url": null, "accessed_date": null, "note": null}
+      ],
+      "source_level_best": "A",
+      "confidence": 82,
+      "gameable": true,
+      "review_status": "DRAFT",
+      "notes": "机要科容量/情报复核机制（config.signal_capacity、intel.verification）的史实原型锚点"
+    }
+  ]
+}

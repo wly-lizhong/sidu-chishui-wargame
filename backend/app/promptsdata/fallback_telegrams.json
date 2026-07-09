@@ -1,0 +1,63 @@
+{
+  "_comment": "agent-prompts-v1 §8.2/§8.3/§8.4/§10.1 固定降级文案（规则触发，非 LLM）。behavior 每人 first=完整合法 agent_behavior_output.v1 JSON，second_dialogue 用于同回合二次触发防复读（其余字段复用 first）。全部台词均为剧情化文本，非史实原话。",
+  "behavior": {
+    "persona.peng_dehuai.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "按既定部署顶住当面之敌", "dialogue": "电台受扰，长话后补。红三军团按既定部署顶住当面之敌，伤亡弹药情况随后详报。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "线路又断。红三军团仍在原阵地，人在阵地在，详报随后。"
+    },
+    "persona.liu_bocheng.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "敌情待证，先核后动", "dialogue": "线路不稳，详情后报。参谋部意见：敌情尚待核实，各部先固现态，勿轻进。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "电文中断处已令重发。复核未回前，维持既定部署。"
+    },
+    "persona.zhu_de.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "稳住阵线，等军委号令", "dialogue": "电讯不畅。告各部：稳住现阵地，收拢伤员，等军委号令。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "队伍还在，阵线还在。各部沉着，勿自乱。"
+    },
+    "persona.lin_biao.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "维持现任务", "dialogue": "电台故障。红一军团维持现任务，另候明令。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "通信恢复前，按原令执行。"
+    },
+    "persona.dong_zhentang.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "阵地照守", "dialogue": "联络暂断。红五军团阵地照守，无令不移。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "我部仍在原阵地，候军委电令。"
+    },
+    "persona.chen_geng.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "干部团原地待命", "dialogue": "线路不通，干部团原地待命，编组不散，随叫随到。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "干部团完整无损，仍作预备，候令。"
+    },
+    "persona.guo_xunqi.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "各部持续接触", "dialogue": "前线电讯混乱。各部保持接触压迫，勿失当面红军行踪。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "部署未变，续按原令压迫当面之敌。"
+    },
+    "persona.liu_xiang.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "各部按既定方略", "dialogue": "情况不明时各部按既定方略：守江线，缓追击，候我电令。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "长江防线各点照旧，追击各部勿孤进。"
+    },
+    "persona.pan_wenhua.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "防线各点照守", "dialogue": "通讯迟滞。防线各点照守，增碉不停，勿轻离本防。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "各旅守备如常，到位时刻另报。"
+    },
+    "template.nie_rongzhen.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "政治工作照常", "dialogue": "电讯不畅。红一军团政治工作照常，收容点已设，续候令。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "红一军团组织秩序无虞，续候军委电令。"
+    },
+    "template.luo_binghui.fallback.v1": {
+      "first": {"intent": "ACCEPT", "stance": "侧翼照原令活动", "dialogue": "联络暂断。红九军团在侧翼照原令活动，敌未察觉我意图。", "orders": [], "risks": ["通信不畅"], "asks": [], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+      "second_dialogue": "红九军团仍在侧翼活动，行踪未露，候令。"
+    }
+  },
+  "research_fallback": {"intent": "ADVISE", "stance": "请以军委名义电询参谋部", "dialogue": "电讯不畅，本席暂难详复。请以军委名义电询参谋部，各部按既定方略行事，勿轻动。", "orders": [], "risks": ["通信不畅"], "asks": ["电询参谋部核实后再定"], "confidence": 0.5, "safety_label": "battle_context_only", "historical_note": "剧情化回电，非史实原话"},
+  "council_fallback": {
+    "topic": "军委会议（参谋部代拟）",
+    "conflicts": [{"between": ["staff"], "issue": "会议电讯不畅，各将领详细立场未能汇齐，以下为参谋部三案"}],
+    "risks": ["方案未经各将领充分辩论"],
+    "options": [
+      {"option_id": "A", "title": "继续当前部署", "summary": "各部维持现任务一个回合，观察敌情变化", "orders": [], "supporters": [], "objectors": [], "risk_level": "NORMAL"},
+      {"option_id": "B", "title": "转入防御固守", "summary": "全线转入防御，收拢伤员，保留预备队", "orders": [], "supporters": [], "objectors": [], "risk_level": "LOW"},
+      {"option_id": "C", "title": "准备西渡脱离", "summary": "以一部掩护，主力向渡口方向收拢，工兵先行", "orders": [], "supporters": [], "objectors": [], "risk_level": "HIGH"}
+    ],
+    "staff_summary": "会议记录不全，仅呈参谋部三案，请统帅席择一或另下明令。",
+    "historical_note": "剧情化会议纪要，非史实记录"
+  },
+  "parser_fallback_text": "命令未能解译。请用\"单位＋行动＋地点\"格式重述（例：红三军团 防守 青杠坡），或使用命令按钮与地图拖拽下令。"
+}

@@ -1,0 +1,85 @@
+# 生产/公网部署：全容器（api/worker/frontend/nginx/pg/redis）
+# 用法：docker compose -f infra/docker-compose.prod.yml --env-file .env up -d --build
+# 注意：worker 无 volume 挂载，改代码必须 --build（工程铁律 f）
+name: siduchishui-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-siduchishui}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?生产必须显式设置}
+      POSTGRES_DB: ${POSTGRES_DB:-siduchishui}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siduchishui}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --stop-writes-on-bgsave-error no --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../backend
+    environment: &backend_env
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-siduchishui}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-siduchishui}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      LLM_MODE: ${LLM_MODE:-mock}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      QWEN_API_KEY: ${QWEN_API_KEY:-}
+      APP_ENV: prod
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ../backend
+    environment: *backend_env
+    command: celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=4
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../frontend
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      # 宿主端口可参数化（80 已被其他服务占用的机器可设 PUBLIC_PORT=8100 等）
+      - "${PUBLIC_PORT:-80}:80"
+      # HTTPS 由部署时的 Caddy/证书方案接管，或在此挂 443 + certs volume
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
